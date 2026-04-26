@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Y-Pro Premium UI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: #f8fafc; 
+            color: #0f172a;
+        }
+        
+        /* Elegant Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; border: 2px solid #f8fafc; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Smooth Initial Load Animation */
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeSlideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0; 
+        }
+
+        /* Floating Animation for Offer Banner */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: gentleFloat 4s ease-in-out infinite;
+        }
+
+        /* Elegant Breathing Glow for Logo */
+        @keyframes subtlePulseGlow {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 4px 6px rgba(37,99,235,0.1)); }
+            50% { transform: scale(1.03); filter: drop-shadow(0 12px 24px rgba(37,99,235,0.25)); }
+        }
+        .animate-logo-pulse {
+            animation: subtlePulseGlow 4s ease-in-out infinite;
+        }
+
+        /* Premium Soft Shadows */
+        .glass-card {
+            background: #ffffff;
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.05);
+            border-radius: 24px;
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            box-shadow: 0 25px 50px -12px rgba(37, 99, 235, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .modal-enter {
+            opacity: 1 !important;
+            transform: translateY(0) scale(1) !important;
+        }
+
+        /* Smooth Expand Animation for Text Area */
+        .expand-enter {
+            max-height: 200px !important;
+            opacity: 1 !important;
+            margin-bottom: 1.5rem !important;
+        }
+    </style>
+</head>
+<body class="flex justify-center min-h-screen text-slate-800 selection:bg-blue-200 selection:text-blue-900">
+
+    <div id="sidebar-overlay" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-[60] hidden transition-opacity duration-300 opacity-0" onclick="toggleMenu()"></div>
+    <aside id="sidebar" class="fixed top-0 left-0 h-full w-80 bg-white z-[70] shadow-[30px_0_60px_-15px_rgba(0,0,0,0.1)] transform -translate-x-full transition-transform duration-300 overflow-y-auto flex flex-col">
+        
+        <div class="p-6 flex justify-between items-center sticky top-0 bg-white/95 backdrop-blur-md z-10 border-b border-slate-100">
+            <img src="logo.png" alt="Y-Pro" class="h-8 object-contain" style="max-width: 120px;">
+            <button onclick="toggleMenu()" class="p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-full transition duration-200">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+        
+        <nav class="p-4 flex-1">
+            
+            <div class="mb-6">
+                <p class="px-4 text-[11px] font-extrabold text-slate-400 uppercase tracking-wider mb-2">Explore</p>
+                <div class="space-y-1">
+                    <button onclick="navigateHome()" class="w-full flex items-center gap-4 p-3 rounded-2xl hover:bg-blue-50 text-slate-700 hover:text-blue-600 transition duration-200 group text-left">
+                        <div class="w-10 h-10 rounded-full bg-slate-50 group-hover:bg-blue-100 flex items-center justify-center transition-colors">
+                            <svg class="w-5 h-5 text-slate-400 group-hover:text-blue-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                        </div>
+                        <div>
+                            <p class="font-bold text-[15px]">Home</p>
+                        </div>
+                    </button>
+                    
+                    <button onclick="navigateAllServices()" class="w-full flex items-center gap-4 p-3 rounded-2xl hover:bg-blue-50 text-slate-700 hover:text-blue-600 transition duration-200 group text-left">
+                        <div class="w-10 h-10 rounded-full bg-slate-50 group-hover:bg-blue-100 flex items-center justify-center transition-colors">
+                            <svg class="w-5 h-5 text-slate-400 group-hover:text-blue-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                        </div>
+                        <div>
+                            <p class="font-bold text-[15px]">All Services</p>
+                            <p class="text-xs text-slate-500 font-medium">Browse 50+ categories</p>
+                        </div>
+                    </button>
+
+                    <button class="w-full flex items-center gap-4 p-3 rounded-2xl hover:bg-orange-50 text-slate-700 hover:text-orange-600 transition duration-200 group text-left">
+                        <div class="w-10 h-10 rounded-full bg-slate-50 group-hover:bg-orange-100 flex items-center justify-center transition-colors">
+                            <svg class="w-5 h-5 text-slate-400 group-hover:text-orange-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path></svg>
+                        </div>
+                        <div>
+                            <p class="font-bold text-[15px]">Offers & Coupons</p>
+                            <p class="text-xs text-slate-500 font-medium">View active discounts</p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <p class="px-4 text-[11px] font-extrabold text-slate-400 uppercase tracking-wider mb-2">Partner & Grow</p>
+                <div class="space-y-1">
+                    <button class="w-full flex items-center gap-4 p-3 rounded-2xl hover:bg-blue-50 text-slate-700 hover:text-blue-600 transition duration-200 group text-left">
+                        <div class="w-10 h-10 rounded-full bg-slate-50 group-hover:bg-blue-100 flex items-center justify-center transition-colors">
+                            <svg class="w-5 h-5 text-slate-400 group-hover:text-blue-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        </div>
+                        <div>
+                            <p class="font-bold text-[15px]">Join as Professional</p>
+                            <p class="text-xs text-slate-500 font-medium">Earn money with Y-Pro</p>
+                        </div>
+                    </button>
+
+                    <button class="w-full flex items-center gap-4 p-3 rounded-2xl hover:bg-emerald-50 text-slate-700 hover:text-emerald-600 transition duration-200 group text-left">
+                        <div class="w-10 h-10 rounded-full bg-slate-50 group-hover:bg-emerald-100 flex items-center justify-center transition-colors">
+                            <svg class="w-5 h-5 text-slate-400 group-hover:text-emerald-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"></path></svg>
+                        </div>
+                        <div>
+                            <p class="font-bold text-[15px]">Refer & Earn</p>
+                            <p class="text-xs text-slate-500 font-medium">Invite friends, get ₹100</p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <div>
+                <p class="px-4 text-[11px] font-extrabold text-slate-400 uppercase tracking-wider mb-2">Trust & Support</p>
+                <div class="space-y-1">
+                    <button class="w-full flex items-center gap-4 p-3 rounded-2xl hover:bg-blue-50 text-slate-700 hover:text-blue-600 transition duration-200 group text-left">
+                        <div class="w-10 h-10 rounded-full bg-slate-50 group-hover:bg-blue-100 flex items-center justify-center transition-colors">
+                            <svg class="w-5 h-5 text-slate-400 group-hover:text-blue-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                        </div>
+                        <div>
+                            <p class="font-bold text-[15px]">Safety Guarantee</p>
+                            <p class="text-xs text-slate-500 font-medium">Our trust promise</p>
+                        </div>
+                    </button>
+                    
+                    <button class="w-full flex items-center gap-4 p-3 rounded-2xl hover:bg-blue-50 text-slate-700 hover:text-blue-600 transition duration-200 group text-left">
+                        <div class="w-10 h-10 rounded-full bg-slate-50 group-hover:bg-blue-100 flex items-center justify-center transition-colors">
+                            <svg class="w-5 h-5 text-slate-400 group-hover:text-blue-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                        </div>
+                        <div>
+                            <p class="font-bold text-[15px]">Help & Support</p>
+                            <p class="text-xs text-slate-500 font-medium">FAQs & Contact us</p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="p-6 border-t border-slate-100 bg-slate-50/50 mt-auto">
+            <p class="text-xs font-semibold text-slate-400 text-center">Y-Pro App Version 1.0.0</p>
+        </div>
+    </aside>
+
+    <div id="location-modal-overlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-md z-[80] hidden opacity-0 transition-opacity duration-300" onclick="closeLocationModal()"></div>
+    <div id="location-modal" class="fixed bottom-0 md:inset-0 md:m-auto w-full md:w-[520px] h-[85vh] md:h-[85vh] bg-white rounded-t-[2.5rem] md:rounded-[2.5rem] z-[90] shadow-[0_30px_60px_rgba(0,0,0,0.15)] flex flex-col hidden opacity-0 translate-y-10 scale-95 transition-all duration-300 overflow-hidden">
+        
+        <div class="px-8 py-6 flex justify-between items-center bg-white sticky top-0 z-10">
+            <div>
+                <h3 class="text-2xl font-extrabold text-slate-900 tracking-tight">Delivery Address</h3>
+                <p class="text-sm text-slate-500 font-medium mt-1">Where do you need the service?</p>
+            </div>
+            <button onclick="closeLocationModal()" class="p-3 bg-slate-50 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-full transition duration-200 outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+
+        <div class="overflow-y-auto px-8 py-2 flex-1">
+            <div class="w-full h-48 bg-slate-100 rounded-3xl mb-8 relative overflow-hidden shadow-inner group cursor-pointer">
+                <iframe width="100%" height="100%" frameborder="0" scrolling="no" marginheight="0" marginwidth="0" src="https://www.openstreetmap.org/export/embed.html?bbox=88.40%2C22.41%2C88.45%2C22.46&amp;layer=mapnik" class="pointer-events-none opacity-70 mix-blend-multiply"></iframe>
+                <div class="absolute inset-0 bg-transparent transition duration-300 flex items-center justify-center pointer-events-none">
+                    <div class="bg-white/95 backdrop-blur-md px-6 py-3 rounded-full font-bold text-blue-600 shadow-[0_10px_25px_-5px_rgba(0,0,0,0.15)] text-sm flex items-center gap-2 transform group-hover:scale-105 transition duration-300">
+                        <svg class="w-5 h-5 text-orange-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path></svg>
+                        Adjust Pin on Map
+                    </div>
+                </div>
+            </div>
+
+            <form id="addressForm" onsubmit="submitLocation(event)" class="space-y-6 pb-6">
+                <div class="grid grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-[13px] font-bold text-slate-700 mb-2 tracking-wide uppercase opacity-80">Full Name *</label>
+                        <input type="text" id="loc-name" required class="w-full bg-slate-50 border-0 rounded-2xl px-5 py-4 outline-none focus:ring-4 focus:ring-blue-100 focus:bg-white transition duration-200 text-sm md:text-base shadow-inner">
+                    </div>
+                    <div>
+                        <label class="block text-[13px] font-bold text-slate-700 mb-2 tracking-wide uppercase opacity-80">Phone *</label>
+                        <input type="tel" id="loc-phone" required pattern="[0-9]{10}" placeholder="10-digit" class="w-full bg-slate-50 border-0 rounded-2xl px-5 py-4 outline-none focus:ring-4 focus:ring-blue-100 focus:bg-white transition duration-200 text-sm md:text-base shadow-inner">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-5">
+                    <div class="col-span-1">
+                        <label class="block text-[13px] font-bold text-slate-700 mb-2 tracking-wide uppercase opacity-80">House *</label>
+                        <input type="text" id="loc-house" required class="w-full bg-slate-50 border-0 rounded-2xl px-5 py-4 outline-none focus:ring-4 focus:ring-blue-100 focus:bg-white transition duration-200 text-sm md:text-base shadow-inner">
+                    </div>
+                    <div class="col-span-2">
+                        <label class="block text-[13px] font-bold text-slate-700 mb-2 tracking-wide uppercase opacity-80">Area / Street *</label>
+                        <input type="text" id="loc-area" required placeholder="e.g., Rajpur Sonarpur" class="w-full bg-slate-50 border-0 rounded-2xl px-5 py-4 outline-none focus:ring-4 focus:ring-blue-100 focus:bg-white transition duration-200 text-sm md:text-base shadow-inner">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[13px] font-bold text-slate-700 mb-2 tracking-wide uppercase opacity-80">Landmark *</label>
+                    <input type="text" id="loc-landmark" required placeholder="Near hospital, school, etc." class="w-full bg-slate-50 border-0 rounded-2xl px-5 py-4 outline-none focus:ring-4 focus:ring-blue-100 focus:bg-white transition duration-200 text-sm md:text-base shadow-inner">
+                </div>
+
+                <div class="pt-4">
+                    <button type="submit" id="submitLocBtn" class="w-full bg-orange-500 text-white font-extrabold py-5 rounded-2xl shadow-[0_10px_25px_-5px_rgba(249,115,22,0.5)] hover:bg-orange-600 hover:-translate-y-1 active:scale-[0.98] active:translate-y-0 transition-all duration-300 flex items-center justify-center gap-3 text-lg">
+                        Save Address & Proceed
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="service-modal-overlay" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[80] hidden opacity-0 transition-opacity duration-300" onclick="closeServiceModal()"></div>
+    <div id="service-modal" class="fixed bottom-0 md:inset-0 md:m-auto w-full md:w-[480px] max-h-[90vh] bg-white rounded-t-[2.5rem] md:rounded-[2rem] z-[90] shadow-[0_30px_60px_rgba(0,0,0,0.2)] flex flex-col hidden opacity-0 translate-y-10 scale-95 transition-all duration-300 overflow-hidden">
+        
+        <div class="px-6 py-6 md:px-8 border-b border-slate-100 flex justify-between items-start sticky top-0 bg-white z-10">
+            <div class="flex gap-4 items-center">
+                <div class="w-12 h-12 rounded-2xl bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                </div>
+                <div>
+                    <h3 id="service-modal-title" class="text-2xl font-extrabold text-slate-900 tracking-tight">Service Name</h3>
+                    <p class="text-sm text-slate-500 font-medium mt-0.5">Select the issues you are facing</p>
+                </div>
+            </div>
+            <button onclick="closeServiceModal()" class="p-2.5 bg-slate-50 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-full transition duration-200 outline-none">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+        
+        <div class="overflow-y-auto px-6 py-6 md:px-8 flex-1 bg-slate-50/50">
+            <div class="mb-8">
+                <h4 class="text-[13px] font-extrabold text-slate-800 tracking-wide mb-4 uppercase">Common Problems</h4>
+                <div class="grid grid-cols-2 gap-4" id="problem-grid">
+                    </div>
+            </div>
+
+            <div id="others-description-container" class="max-h-0 opacity-0 overflow-hidden transition-all duration-300 ease-in-out mb-0">
+                <h4 class="text-[13px] font-extrabold text-slate-800 tracking-wide mb-3 uppercase">Describe your issue</h4>
+                <textarea id="others-text" rows="3" class="w-full bg-white border-[1.5px] border-slate-200 rounded-2xl p-4 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-50 transition-all text-sm resize-none shadow-sm" placeholder="Please elaborate on the problem you are facing..."></textarea>
+            </div>
+
+            <div class="mb-2">
+                <h4 class="text-[13px] font-extrabold text-slate-800 tracking-wide mb-4 uppercase">Upload Photo/Video <span class="text-blue-500 lowercase ml-1 font-semibold">(Optional)</span></h4>
+                <div class="border-[1.5px] border-dashed border-slate-300 rounded-2xl p-6 flex flex-col items-center justify-center bg-white hover:bg-blue-50/50 transition-colors cursor-pointer group">
+                    <div class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 mb-2 group-hover:text-blue-600 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path></svg>
+                    </div>
+                    <p class="text-sm font-bold text-slate-700">Tap to add media</p>
+                    <p class="text-xs text-slate-400 mt-1 font-medium">PNG, JPG or MP4</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-6 md:px-8 bg-white border-t border-slate-100 sticky bottom-0">
+            <button id="serviceSubmitBtn" onclick="submitServiceRequest()" class="w-full bg-[#1e40af] text-white font-extrabold py-4 rounded-xl hover:bg-blue-800 transition-all duration-300 flex items-center justify-center text-[15px] shadow-[0_8px_20px_-6px_rgba(30,64,175,0.4)]">
+                Submit Request
+            </button>
+        </div>
+    </div>
+
+    <div class="w-full max-w-[1440px] mx-auto bg-[#f8fafc] min-h-screen relative flex flex-col shadow-2xl overflow-hidden">
+        
+        <header class="flex items-center justify-between px-6 py-5 lg:px-12 sticky top-0 bg-white/80 backdrop-blur-xl z-40 transition-all duration-300">
+            
+            <div class="flex items-center gap-6 lg:gap-8">
+                <button onclick="toggleMenu()" class="p-3 text-slate-600 hover:text-blue-600 hover:bg-white hover:shadow-md rounded-full transition duration-300 outline-none">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+                
+                <div class="relative group cursor-pointer animate-logo-pulse flex items-center" onclick="navigateHome()">
+                    <img src="logo.png" alt="Y-Pro Logo" class="relative h-12 md:h-16 lg:h-[75px] w-auto object-contain transition-transform duration-500 group-hover:scale-[1.05]" style="max-width: 220px;">
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-4 lg:gap-6">
+                <button class="p-3 text-slate-500 hover:text-blue-600 hover:bg-white hover:shadow-md rounded-full transition duration-300 relative outline-none">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
+                    <span class="absolute top-2.5 right-3 w-3 h-3 bg-orange-500 rounded-full border-2 border-white shadow-sm animate-pulse"></span>
+                </button>
+                <a href="profile.html" class="w-12 h-12 lg:w-14 lg:h-14 bg-white shadow-md rounded-full flex items-center justify-center text-blue-600 hover:bg-blue-600 hover:text-white hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer">
+                    <svg class="w-6 h-6 lg:w-7 lg:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                </a>
+            </div>
+        </header>
+
+        <main class="flex-1 overflow-y-auto pb-20">
+            
+            <div id="view-home" class="transition-opacity duration-300">
+                
+                <div class="relative bg-gradient-to-br from-blue-950 via-blue-900 to-indigo-900 pb-20 pt-10 lg:pb-24 lg:pt-14 rounded-b-[3rem] md:rounded-b-[5rem] shadow-[0_30px_60px_-15px_rgba(30,58,138,0.5)] mb-16 overflow-visible">
+                    
+                    <div class="max-w-6xl mx-auto relative z-10 px-6 lg:px-10">
+                        
+                        <div class="mb-12 flex justify-center animate-fade-in">
+                            <button id="locationBannerBtn" onclick="openLocationModal()" class="bg-white/10 backdrop-blur-md text-white px-7 py-3.5 rounded-full flex items-center text-sm md:text-base font-bold gap-3 shadow-[0_8px_30px_rgba(0,0,0,0.2)] hover:bg-white hover:text-blue-900 hover:shadow-[0_15px_40px_rgba(255,255,255,0.2)] hover:-translate-y-1 transition-all duration-300 active:scale-95 group">
+                                <svg class="w-5 h-5 shrink-0 text-orange-400 group-hover:text-orange-500 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path></svg>
+                                <span id="locationBannerText" class="tracking-wide">Allow location for best results</span>
+                                <svg class="w-4 h-4 ml-1 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                        </div>
+
+                        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-12 lg:gap-16 animate-fade-in" style="animation-delay: 0.15s;">
+                            
+                            <div class="md:w-1/2 text-center md:text-left">
+                                <h1 class="text-4xl sm:text-5xl lg:text-[64px] font-extrabold text-white tracking-tight leading-[1.1]">
+                                    Reliable services,<br>
+                                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-200 to-blue-400 drop-shadow-sm">right at your doorstep.</span>
+                                </h1>
+                                <p class="text-blue-100/80 mt-6 text-base lg:text-xl font-medium leading-relaxed max-w-lg mx-auto md:mx-0">
+                                    Find and book top-rated professionals for any home services securely and instantly.
+                                </p>
+                            </div>
+                            
+                            <div class="md:w-1/2 relative w-full z-40 max-w-xl mx-auto">
+                                <div class="relative group">
+                                    <svg class="w-7 h-7 absolute left-6 top-1/2 transform -translate-y-1/2 text-blue-500 group-focus-within:text-orange-500 transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                                    
+                                    <input type="text" id="liveSearchInput" oninput="handleLiveSearch(this.value)" onfocus="handleLiveSearch(this.value)" placeholder="Search 'Plumber', 'Cleaning'..." autocomplete="off" class="w-full bg-white pl-16 pr-6 py-5 lg:py-6 rounded-[2rem] shadow-[0_20px_50px_-10px_rgba(0,0,0,0.5)] outline-none text-lg lg:text-xl font-semibold text-slate-800 placeholder-slate-400 transition-all duration-300 hover:shadow-[0_30px_60px_-10px_rgba(0,0,0,0.6)] focus:ring-4 focus:ring-orange-400/30 border-0">
+                                </div>
+                                
+                                <div id="searchDropdown" class="absolute top-[105%] left-0 w-full mt-2 bg-white rounded-3xl shadow-[0_20px_60px_-10px_rgba(0,0,0,0.3)] overflow-hidden hidden flex-col max-h-[320px] overflow-y-auto z-50 transform origin-top transition-all duration-300 border-0">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="max-w-5xl mx-auto px-6 lg:px-10 py-6 text-center animate-fade-in" style="animation-delay: 0.25s;">
+                    
+                    <div class="mx-auto mb-16 animate-float relative rounded-[2.5rem] bg-white shadow-[0_20px_40px_-15px_rgba(37,99,235,0.2)] max-w-3xl py-5 lg:py-6 px-8 flex justify-center overflow-hidden cursor-default group border-0">
+                        
+                        <div class="relative z-10 flex items-center justify-center flex-wrap gap-4 lg:gap-5 w-full">
+                            <div class="flex items-center justify-center w-12 h-12 lg:w-14 lg:h-14 rounded-full bg-orange-100 text-orange-600 shadow-inner shrink-0">
+                                <span class="text-2xl lg:text-3xl">🎉</span>
+                            </div>
+                            
+                            <span class="text-lg lg:text-xl font-extrabold text-slate-800 tracking-tight flex items-center gap-2">
+                                Limited Time Offer: <span class="text-blue-600">20% OFF!</span>
+                            </span>
+                            
+                            <span class="hidden md:inline mx-1 text-slate-200 font-light text-2xl">|</span>
+                            
+                            <span class="text-base lg:text-lg font-semibold text-slate-500 flex items-center flex-wrap justify-center gap-3">
+                                Use code 
+                                <span class="font-extrabold text-orange-600 bg-orange-50 border border-orange-100 px-4 py-1.5 rounded-xl tracking-widest text-lg">CLEAN20</span> 
+                            </span>
+                        </div>
+                    </div>
+
+                    <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 mb-6 tracking-tight">Ready to book a service?</h2>
+                    <p class="text-slate-500 mb-12 max-w-2xl mx-auto text-lg lg:text-xl font-medium leading-relaxed">Browse our complete list of verified professionals and services to get exactly what you need done today.</p>
+                    
+                    <div>
+                        <button onclick="navigateAllServices()" class="w-full md:w-auto py-5 px-12 sm:px-20 bg-blue-600 text-white font-extrabold rounded-[2rem] shadow-[0_15px_35px_-10px_rgba(37,99,235,0.5)] hover:shadow-[0_20px_40px_-10px_rgba(37,99,235,0.6)] hover:bg-blue-700 hover:-translate-y-1.5 active:scale-[0.98] active:translate-y-0 transition-all duration-300 tracking-wide text-lg lg:text-xl flex items-center justify-center gap-4 mx-auto outline-none focus:ring-4 focus:ring-blue-300/50">
+                            <span>Explore All Services</span>
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="px-6 md:px-12 py-16 lg:py-24 max-w-6xl mx-auto animate-fade-in" style="animation-delay: 0.35s;">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">Why Choose Y-Pro?</h2>
+                        <div class="h-1.5 w-16 bg-blue-500 rounded-full mx-auto mt-6"></div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-14">
+                        
+                        <div class="glass-card p-10 flex flex-col items-center text-center group">
+                            <div class="w-20 h-20 lg:w-24 lg:h-24 rounded-[2rem] bg-blue-50 text-blue-600 flex items-center justify-center mb-8 shadow-inner group-hover:-translate-y-2 group-hover:shadow-[0_15px_30px_rgba(37,99,235,0.2)] group-hover:bg-blue-600 group-hover:text-white transition-all duration-300">
+                                <svg class="w-10 h-10 lg:w-12 lg:h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                            </div>
+                            <h3 class="text-xl lg:text-2xl font-extrabold text-slate-900 tracking-tight">Verified Professionals</h3>
+                            <p class="text-base text-slate-500 mt-4 font-medium leading-relaxed">100% Background checked and expert-trained.</p>
+                        </div>
+                        
+                        <div class="glass-card p-10 flex flex-col items-center text-center group">
+                            <div class="w-20 h-20 lg:w-24 lg:h-24 rounded-[2rem] bg-orange-50 text-orange-500 flex items-center justify-center mb-8 shadow-inner group-hover:-translate-y-2 group-hover:shadow-[0_15px_30px_rgba(249,115,22,0.2)] group-hover:bg-orange-500 group-hover:text-white transition-all duration-300">
+                                <svg class="w-10 h-10 lg:w-12 lg:h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.514"></path></svg>
+                            </div>
+                            <h3 class="text-xl lg:text-2xl font-extrabold text-slate-900 tracking-tight">Satisfaction Guaranteed</h3>
+                            <p class="text-base text-slate-500 mt-4 font-medium leading-relaxed">100% money back if you are unhappy.</p>
+                        </div>
+                        
+                        <div class="glass-card p-10 flex flex-col items-center text-center group">
+                            <div class="w-20 h-20 lg:w-24 lg:h-24 rounded-[2rem] bg-emerald-50 text-emerald-500 flex items-center justify-center mb-8 shadow-inner group-hover:-translate-y-2 group-hover:shadow-[0_15px_30px_rgba(16,185,129,0.2)] group-hover:bg-emerald-500 group-hover:text-white transition-all duration-300">
+                                <svg class="w-10 h-10 lg:w-12 lg:h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path></svg>
+                            </div>
+                            <h3 class="text-xl lg:text-2xl font-extrabold text-slate-900 tracking-tight">Transparent Pricing</h3>
+                            <p class="text-base text-slate-500 mt-4 font-medium leading-relaxed">Upfront pricing, no hidden fees ever.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="px-6 md:px-10 py-10 max-w-6xl mx-auto animate-fade-in" style="animation-delay: 0.45s;">
+                    <div class="flex justify-between items-center mb-12 px-2">
+                        <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">Top Rated Near You</h2>
+                        <a href="#" class="text-base lg:text-lg font-bold text-blue-600 hover:text-orange-500 transition-colors">View all &rarr;</a>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        
+                        <div class="glass-card p-6 lg:p-8 flex items-center justify-between cursor-pointer group" onclick="openServiceModal('Electrician')">
+                            <div class="flex items-center">
+                                <div class="w-16 h-16 rounded-full bg-orange-50 text-orange-500 font-extrabold flex items-center justify-center mr-5 text-xl group-hover:scale-110 transition-transform duration-300">RK</div>
+                                <div>
+                                    <h3 class="font-extrabold text-slate-900 text-lg lg:text-xl tracking-tight">Rajesh Kumar</h3>
+                                    <div class="flex items-center mt-2">
+                                        <span class="text-blue-600 text-sm font-bold mr-3 tracking-wide">Electrician</span>
+                                        <span class="text-sm text-slate-400 font-semibold">• 8 yrs</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="flex items-center justify-end font-extrabold text-slate-800 text-xl">
+                                    <svg class="w-5 h-5 text-orange-400 mr-1.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                                    4.9
+                                </div>
+                                <div class="text-xs text-slate-400 font-semibold mt-1">120 reviews</div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-6 lg:p-8 flex items-center justify-between cursor-pointer group" onclick="openServiceModal('Plumber')">
+                            <div class="flex items-center">
+                                <div class="w-16 h-16 rounded-full bg-blue-50 text-blue-600 font-extrabold flex items-center justify-center mr-5 text-xl group-hover:scale-110 transition-transform duration-300">AS</div>
+                                <div>
+                                    <h3 class="font-extrabold text-slate-900 text-lg lg:text-xl tracking-tight">Amit Singh</h3>
+                                    <div class="flex items-center mt-2">
+                                        <span class="text-blue-600 text-sm font-bold mr-3 tracking-wide">Plumber</span>
+                                        <span class="text-sm text-slate-400 font-semibold">• 6 yrs</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="flex items-center justify-end font-extrabold text-slate-800 text-xl">
+                                    <svg class="w-5 h-5 text-orange-400 mr-1.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                                    4.8
+                                </div>
+                                <div class="text-xs text-slate-400 font-semibold mt-1">98 reviews</div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-6 lg:p-8 flex items-center justify-between cursor-pointer group" onclick="openServiceModal('House Cleaning')">
+                            <div class="flex items-center">
+                                <div class="w-16 h-16 rounded-full bg-emerald-50 text-emerald-600 font-extrabold flex items-center justify-center mr-5 text-xl group-hover:scale-110 transition-transform duration-300">PS</div>
+                                <div>
+                                    <h3 class="font-extrabold text-slate-900 text-lg lg:text-xl tracking-tight">Priya Sharma</h3>
+                                    <div class="flex items-center mt-2">
+                                        <span class="text-blue-600 text-sm font-bold mr-3 tracking-wide">Housemaid</span>
+                                        <span class="text-sm text-slate-400 font-semibold">• 5 yrs</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="flex items-center justify-end font-extrabold text-slate-800 text-xl">
+                                    <svg class="w-5 h-5 text-orange-400 mr-1.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                                    4.9
+                                </div>
+                                <div class="text-xs text-slate-400 font-semibold mt-1">115 reviews</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-all-services" class="hidden max-w-6xl mx-auto px-6 md:px-10 py-10 transition-opacity duration-300">
+                 <div class="flex items-center gap-6 mb-16 px-4">
+                    <button onclick="navigateHome()" class="p-4 bg-white text-slate-500 shadow-md hover:shadow-lg hover:-translate-x-1 hover:text-blue-600 rounded-full transition-all duration-300 outline-none">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
+                    </button>
+                    <div>
+                        <h2 class="text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">All Services</h2>
+                        <p class="text-slate-500 text-lg mt-2 font-medium">Browse our professional categories</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10 animate-fade-in" style="animation-delay: 0.1s;">
+                    
+                    <div class="glass-card p-8 lg:p-10 group">
+                        <div class="flex flex-col mb-8">
+                            <div class="w-16 h-16 rounded-[1.5rem] bg-blue-50 text-blue-600 flex items-center justify-center mb-6 group-hover:bg-blue-600 group-hover:text-white group-hover:scale-110 group-hover:shadow-lg transition-all duration-300">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                            </div>
+                            <h3 class="font-extrabold text-slate-900 text-2xl tracking-tight">Home Repairs</h3>
+                        </div>
+                        <div class="flex flex-col gap-4">
+                            <span onclick="openServiceModal('Electrician')" class="text-slate-600 hover:text-blue-600 cursor-pointer text-lg font-semibold transition flex items-center"><span class="w-2 h-2 bg-blue-200 rounded-full mr-4 group-hover:bg-blue-400 transition-colors"></span>Electrician</span>
+                            <span onclick="openServiceModal('Plumber')" class="text-slate-600 hover:text-blue-600 cursor-pointer text-lg font-semibold transition flex items-center"><span class="w-2 h-2 bg-blue-200 rounded-full mr-4 group-hover:bg-blue-400 transition-colors"></span>Plumber</span>
+                            <span onclick="openServiceModal('Carpenter')" class="text-slate-600 hover:text-blue-600 cursor-pointer text-lg font-semibold transition flex items-center"><span class="w-2 h-2 bg-blue-200 rounded-full mr-4 group-hover:bg-blue-400 transition-colors"></span>Carpenter</span>
+                            <span onclick="openServiceModal('Painter')" class="text-slate-600 hover:text-blue-600 cursor-pointer text-lg font-semibold transition flex items-center"><span class="w-2 h-2 bg-blue-200 rounded-full mr-4 group-hover:bg-blue-400 transition-colors"></span>Painter</span>
+                            <span onclick="openServiceModal('Appliance Repair')" class="text-slate-600 hover:text-blue-600 cursor-pointer text-lg font-semibold transition flex items-center"><span class="w-2 h-2 bg-blue-200 rounded-full mr-4 group-hover:bg-blue-400 transition-colors"></span>Appliance Repair</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-8 lg:p-10 group">
+                        <div class="flex flex-col mb-8">
+                            <div class="w-16 h-16 rounded-[1.5rem] bg-emerald-50 text-emerald-500 flex items-center justify-center mb-6 group-hover:bg-emerald-500 group-hover:text-white group-hover:scale-110 group-hover:shadow-lg transition-all duration-300">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 001 1m-6 0h6"></path></svg>
+                            </div>
+                            <h3 class="font-extrabold text-slate-900 text-2xl tracking-tight">Cleaning</h3>
+                        </div>
+                        <div class="flex flex-col gap-4">
+                            <span onclick="openServiceModal('House Cleaning')" class="text-slate-600 hover:text-emerald-500 cursor-pointer text-lg font-semibold transition flex items-center"><span class="w-2 h-2 bg-emerald-200 rounded-full mr-4 group-hover:bg-emerald-400 transition-colors"></span>House Cleaning</span>
+                            <span onclick="openServiceModal('Deep Cleaning')" class="text-slate-600 hover:text-emerald-500 cursor-pointer text-lg font-semibold transition flex items-center"><span class="w-2 h-2 bg-emerald-200 rounded-full mr-4 group-hover:bg-emerald-400 transition-colors"></span>Deep Cleaning</span>
+                            <span onclick="openServiceModal('Bathroom Cleaning')" class="text-slate-600 hover:text-emerald-500 cursor-pointer text-lg font-semibold transition flex items-center"><span class="w-2 h-2 bg-emerald-200 rounded-full mr-4 group-hover:bg-emerald-400 transition-colors"></span>Bathroom Cleaning</span>
+                            <span onclick="openServiceModal('Sofa Cleaning')" class="text-slate-600 hover:text-emerald-500 cursor-pointer text-lg font-semibold transition flex items-center"><span class="w-2 h-2 bg-emerald-200 rounded-full mr-4 group-hover:bg-emerald-400 transition-colors"></span>Sofa Cleaning</span>
+                            <span onclick="openServiceModal('Pest Control')" class="text-slate-600 hover:text-emerald-500 cursor-pointer text-lg font-semibold transition flex items-center"><span class="w-2 h-2 bg-emerald-200 rounded-full mr-4 group-hover:bg-emerald-400 transition-colors"></span>Pest Control</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-8 lg:p-10 group">
+                        <div class="flex flex-col mb-8">
+                            <div class="w-16 h-16 rounded-[1.5rem] bg-indigo-50 text-indigo-500 flex items-center justify-center mb-6 group-hover:bg-indigo-500 group-hover:text-white group-hover:scale-110 group-hover:shadow-lg transition-all duration-300">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path></svg>
+                            </div>
+                            <h3 class="font-extrabold text-slate-900 text-2xl tracking-tight">Maintenance</h3>
+                        </div>
+                        <div class="flex flex-col gap-4">
+                            <span onclick="openServiceModal('Furniture Setup')" class="text-slate-600 hover:text-indigo-500 cursor-pointer text-lg font-semibold transition flex items-center"><span class="w-2 h-2 bg-indigo-200 rounded-full mr-4 group-hover:bg-indigo-400 transition-colors"></span>Furniture Setup</span>
+                            <span onclick="openServiceModal('TV Installation')" class="text-slate-600 hover:text-indigo-500 cursor-pointer text-lg font-semibold transition flex items-center"><span class="w-2 h-2 bg-indigo-200 rounded-full mr-4 group-hover:bg-indigo-400 transition-colors"></span>TV Installation</span>
+                            <span onclick="openServiceModal('CCTV Install')" class="text-slate-600 hover:text-indigo-500 cursor-pointer text-lg font-semibold transition flex items-center"><span class="w-2 h-2 bg-indigo-200 rounded-full mr-4 group-hover:bg-indigo-400 transition-colors"></span>CCTV Install</span>
+                            <span onclick="openServiceModal('Inverter Service')" class="text-slate-600 hover:text-indigo-500 cursor-pointer text-lg font-semibold transition flex items-center"><span class="w-2 h-2 bg-indigo-200 rounded-full mr-4 group-hover:bg-indigo-400 transition-colors"></span>Inverter Service</span>
+                            <span onclick="openServiceModal('Mobile Repair')" class="text-slate-600 hover:text-indigo-500 cursor-pointer text-lg font-semibold transition flex items-center"><span class="w-2 h-2 bg-indigo-200 rounded-full mr-4 group-hover:bg-indigo-400 transition-colors"></span>Mobile Repair</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-8 lg:p-10 group">
+                        <div class="flex flex-col mb-8">
+                            <div class="w-16 h-16 rounded-[1.5rem] bg-purple-50 text-purple-600 flex items-center justify-center mb-6 group-hover:bg-purple-600 group-hover:text-white group-hover:scale-110 group-hover:shadow-lg transition-all duration-300">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.514"></path></svg>
+                            </div>
+                            <h3 class="font-extrabold text-slate-900 text-2xl tracking-tight">Daily Help</h3>
+                        </div>
+                        <div class="flex flex-col gap-4">
+                            <span onclick="openServiceModal('Sweeper / Maid')" class="text-slate-600 hover:text-purple-500 cursor-pointer text-lg font-semibold transition flex items-center"><span class="w-2 h-2 bg-purple-200 rounded-full mr-4 group-hover:bg-purple-400 transition-colors"></span>Sweeper / Maid</span>
+                            <span onclick="openServiceModal('Laundry')" class="text-slate-600 hover:text-purple-500 cursor-pointer text-lg font-semibold transition flex items-center"><span class="w-2 h-2 bg-purple-200 rounded-full mr-4 group-hover:bg-purple-400 transition-colors"></span>Laundry</span>
+                            <span onclick="openServiceModal('Babysitter')" class="text-slate-600 hover:text-purple-500 cursor-pointer text-lg font-semibold transition flex items-center"><span class="w-2 h-2 bg-purple-200 rounded-full mr-4 group-hover:bg-purple-400 transition-colors"></span>Babysitter</span>
+                            <span onclick="openServiceModal('Elder Care')" class="text-slate-600 hover:text-purple-500 cursor-pointer text-lg font-semibold transition flex items-center"><span class="w-2 h-2 bg-purple-200 rounded-full mr-4 group-hover:bg-purple-400 transition-colors"></span>Elder Care</span>
+                            <span onclick="openServiceModal('Cook / Chef')" class="text-slate-600 hover:text-purple-500 cursor-pointer text-lg font-semibold transition flex items-center"><span class="w-2 h-2 bg-purple-200 rounded-full mr-4 group-hover:bg-purple-400 transition-colors"></span>Cook / Chef</span>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card p-8 lg:p-10 group">
+                        <div class="flex flex-col mb-8">
+                            <div class="w-16 h-16 rounded-[1.5rem] bg-amber-50 text-amber-500 flex items-center justify-center mb-6 group-hover:bg-amber-500 group-hover:text-white group-hover:scale-110 group-hover:shadow-lg transition-all duration-300">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+                            </div>
+                            <h3 class="font-extrabold text-slate-900 text-2xl tracking-tight">Transport</h3>
+                        </div>
+                        <div class="flex flex-col gap-4">
+                            <span onclick="openServiceModal('Packers & Movers')" class="text-slate-600 hover:text-amber-500 cursor-pointer text-lg font-semibold transition flex items-center"><span class="w-2 h-2 bg-amber-200 rounded-full mr-4 group-hover:bg-amber-400 transition-colors"></span>Packers & Movers</span>
+                            <span onclick="openServiceModal('Bike Transport')" class="text-slate-600 hover:text-amber-500 cursor-pointer text-lg font-semibold transition flex items-center"><span class="w-2 h-2 bg-amber-200 rounded-full mr-4 group-hover:bg-amber-400 transition-colors"></span>Bike Transport</span>
+                            <span onclick="openServiceModal('Truck Rental')" class="text-slate-600 hover:text-amber-500 cursor-pointer text-lg font-semibold transition flex items-center"><span class="w-2 h-2 bg-amber-200 rounded-full mr-4 group-hover:bg-amber-400 transition-colors"></span>Truck Rental</span>
+                            <span onclick="openServiceModal('Intercity Move')" class="text-slate-600 hover:text-amber-500 cursor-pointer text-lg font-semibold transition flex items-center"><span class="w-2 h-2 bg-amber-200 rounded-full mr-4 group-hover:bg-amber-400 transition-colors"></span>Intercity Move</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-8 lg:p-10 group">
+                        <div class="flex flex-col mb-8">
+                            <div class="w-16 h-16 rounded-[1.5rem] bg-rose-50 text-rose-500 flex items-center justify-center mb-6 group-hover:bg-rose-500 group-hover:text-white group-hover:scale-110 group-hover:shadow-lg transition-all duration-300">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                            </div>
+                            <h3 class="font-extrabold text-slate-900 text-2xl tracking-tight">Beauty & Wellness</h3>
+                        </div>
+                        <div class="flex flex-col gap-4">
+                            <span onclick="openServiceModal('Salon for Women')" class="text-slate-600 hover:text-rose-500 cursor-pointer text-lg font-semibold transition flex items-center"><span class="w-2 h-2 bg-rose-200 rounded-full mr-4 group-hover:bg-rose-400 transition-colors"></span>Salon for Women</span>
+                            <span onclick="openServiceModal('Salon for Men')" class="text-slate-600 hover:text-rose-500 cursor-pointer text-lg font-semibold transition flex items-center"><span class="w-2 h-2 bg-rose-200 rounded-full mr-4 group-hover:bg-rose-400 transition-colors"></span>Salon for Men</span>
+                            <span onclick="openServiceModal('Spa & Massage')" class="text-slate-600 hover:text-rose-500 cursor-pointer text-lg font-semibold transition flex items-center"><span class="w-2 h-2 bg-rose-200 rounded-full mr-4 group-hover:bg-rose-400 transition-colors"></span>Spa & Massage</span>
+                            <span onclick="openServiceModal('Makeup Artist')" class="text-slate-600 hover:text-rose-500 cursor-pointer text-lg font-semibold transition flex items-center"><span class="w-2 h-2 bg-rose-200 rounded-full mr-4 group-hover:bg-rose-400 transition-colors"></span>Makeup Artist</span>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        // --- Sidebar Menu Logic ---
+        function toggleMenu() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            const isOpen = !sidebar.classList.contains('-translate-x-full');
+
+            if (isOpen) {
+                sidebar.classList.add('-translate-x-full');
+                overlay.classList.add('opacity-0');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            } else {
+                overlay.classList.remove('hidden');
+                setTimeout(() => overlay.classList.remove('opacity-0'), 10);
+                sidebar.classList.remove('-translate-x-full');
+            }
+        }
+
+        // --- View Navigation Logic ---
+        function navigateAllServices() {
+            const viewHome = document.getElementById('view-home');
+            const viewAll = document.getElementById('view-all-services');
+            
+            if (!document.getElementById('sidebar').classList.contains('-translate-x-full')) toggleMenu();
+            document.getElementById('searchDropdown').classList.add('hidden');
+            
+            viewHome.style.opacity = '0';
+            setTimeout(() => {
+                viewHome.classList.add('hidden');
+                viewAll.classList.remove('hidden');
+                viewAll.style.opacity = '0';
+                
+                void viewAll.offsetWidth; 
+                viewAll.style.opacity = '1';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 300);
+        }
+
+        function navigateHome() {
+            const viewHome = document.getElementById('view-home');
+            const viewAll = document.getElementById('view-all-services');
+            
+            if (!document.getElementById('sidebar').classList.contains('-translate-x-full')) toggleMenu();
+
+            viewAll.style.opacity = '0';
+            setTimeout(() => {
+                viewAll.classList.add('hidden');
+                viewHome.classList.remove('hidden');
+                viewHome.style.opacity = '0';
+                
+                void viewHome.offsetWidth; 
+                viewHome.style.opacity = '1';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 300);
+        }
+
+        // === LIVE SEARCH ENGINE ===
+        const allServicesDatabase = [
+            { name: "Electrician", cat: "Home Repairs" },
+            { name: "Plumber", cat: "Home Repairs" },
+            { name: "Carpenter", cat: "Home Repairs" },
+            { name: "Appliance Repair", cat: "Home Repairs" },
+            { name: "House Cleaning", cat: "Cleaning" },
+            { name: "Deep Cleaning", cat: "Cleaning" },
+            { name: "Pest Control", cat: "Cleaning" },
+            { name: "Furniture Setup", cat: "Maintenance" },
+            { name: "TV Installation", cat: "Maintenance" },
+            { name: "Salon for Women", cat: "Beauty" },
+            { name: "Spa & Massage", cat: "Beauty" }
+        ];
+
+        function handleLiveSearch(query) {
+            const dropdown = document.getElementById('searchDropdown');
+            dropdown.innerHTML = ''; 
+            
+            if (!query.trim()) {
+                dropdown.classList.add('hidden');
+                return;
+            }
+
+            const searchLower = query.toLowerCase();
+            const matches = allServicesDatabase.filter(service => 
+                service.name.toLowerCase().includes(searchLower) || 
+                service.cat.toLowerCase().includes(searchLower)
+            );
+
+            if (matches.length === 0) {
+                dropdown.innerHTML = `<div class="px-6 py-6 text-slate-500 font-semibold text-center bg-white">No services found for "${query}"</div>`;
+            } else {
+                matches.forEach(service => {
+                    const item = document.createElement('div');
+                    item.className = "px-6 lg:px-8 py-4 hover:bg-slate-50 cursor-pointer border-b border-slate-50 transition-colors flex justify-between items-center group";
+                    item.innerHTML = `
+                        <span class="font-extrabold text-slate-700 group-hover:text-blue-600 text-base md:text-lg">${service.name}</span>
+                        <span class="text-[11px] font-extrabold bg-slate-100 text-slate-500 px-3 py-1.5 rounded-lg uppercase tracking-wider group-hover:bg-blue-100 group-hover:text-blue-700">${service.cat}</span>
+                    `;
+                    item.onclick = () => {
+                        document.getElementById('liveSearchInput').value = service.name;
+                        dropdown.classList.add('hidden');
+                        openServiceModal(service.name);
+                    };
+                    dropdown.appendChild(item);
+                });
+            }
+            dropdown.classList.remove('hidden');
+        }
+
+        document.addEventListener('click', function(event) {
+            const input = document.getElementById('liveSearchInput');
+            const dropdown = document.getElementById('searchDropdown');
+            if (input && !input.contains(event.target) && !dropdown.contains(event.target)) {
+                dropdown.classList.add('hidden');
+            }
+        });
+
+        // --- Location Modal Logic ---
+        const locationModal = document.getElementById('location-modal');
+        const locationOverlay = document.getElementById('location-modal-overlay');
+
+        function openLocationModal() {
+            locationOverlay.classList.remove('hidden');
+            locationModal.classList.remove('hidden');
+            
+            setTimeout(() => {
+                locationOverlay.classList.remove('opacity-0');
+                locationModal.classList.add('modal-enter');
+            }, 10);
+        }
+
+        function closeLocationModal() {
+            locationOverlay.classList.add('opacity-0');
+            locationModal.classList.remove('modal-enter');
+            
+            setTimeout(() => {
+                locationOverlay.classList.add('hidden');
+                locationModal.classList.add('hidden');
+            }, 300);
+        }
+
+        function submitLocation(event) {
+            event.preventDefault(); 
+            const btn = document.getElementById('submitLocBtn');
+            const originalText = btn.innerHTML;
+            const area = document.getElementById('loc-area').value;
+
+            btn.innerHTML = `<svg class="animate-spin h-6 w-6 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> <span class="ml-2">Updating...</span>`;
+            btn.classList.add('opacity-80', 'cursor-not-allowed', 'pointer-events-none');
+
+            setTimeout(() => {
+                const bannerBtn = document.getElementById('locationBannerBtn');
+                const bannerText = document.getElementById('locationBannerText');
+                
+                bannerBtn.classList.remove('bg-white/10', 'text-white', 'border-white/20');
+                bannerBtn.classList.add('bg-white', 'text-slate-800', 'border-white');
+                
+                const displayArea = area.length > 22 ? area.substring(0, 20) + '...' : area;
+                bannerText.innerHTML = `Delivering to: <span class="font-extrabold text-blue-600 ml-1.5">${displayArea}</span>`;
+                
+                btn.innerHTML = originalText;
+                btn.classList.remove('opacity-80', 'cursor-not-allowed', 'pointer-events-none');
+                closeLocationModal();
+                
+            }, 1200); 
+        }
+
+        // --- Dynamic Service Modal Logic ---
+        
+        // Dictionary for Dynamic Service Problems
+        const serviceProblems = {
+            "Electrician": [
+                {name: "Wiring Issue", icon: "M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"},
+                {name: "Switchboard", icon: "M4 6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm4 4h.01M16 10h.01M10 10h.01M10 14h.01M14 14h.01M10 10h.01M16 14h.01M8 14h.01"},
+                {name: "MCB Tripping", icon: "M13 10V3L4 14h7v7l9-11h-7z"}
+            ],
+            "Plumber": [
+                {name: "Leakage", icon: "M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"},
+                {name: "Tap Repair", icon: "M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"},
+                {name: "Pipe Blockage", icon: "M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"}
+            ],
+            "House Cleaning": [
+                {name: "Full House", icon: "M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 001 1m-6 0h6"},
+                {name: "Specific Room", icon: "M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"},
+                {name: "Deep Stains", icon: "M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"}
+            ],
+            "default": [
+                {name: "Repair / Fix", icon: "M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"},
+                {name: "Installation", icon: "M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"},
+                {name: "Routine Service", icon: "M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"}
+            ]
+        };
+
+        const serviceModal = document.getElementById('service-modal');
+        const serviceOverlay = document.getElementById('service-modal-overlay');
+
+        function openServiceModal(serviceName) {
+            document.getElementById('service-modal-title').innerText = serviceName;
+            
+            // Generate Grid Items based on Service
+            const grid = document.getElementById('problem-grid');
+            let problemsList = serviceProblems[serviceName] || serviceProblems["default"];
+            
+            let gridHTML = '';
+            problemsList.forEach(prob => {
+                gridHTML += `
+                    <button onclick="toggleProblem(this, false)" class="problem-btn border-[1.5px] border-slate-200 bg-white p-4 rounded-2xl flex flex-col items-center justify-center gap-3 transition-all duration-200 outline-none text-center h-28 group">
+                        <svg class="w-7 h-7 text-slate-400 group-hover:text-blue-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="${prob.icon}"></path></svg>
+                        <span class="text-[13px] font-bold text-slate-700">${prob.name}</span>
+                    </button>
+                `;
+            });
+
+            // Always add "Others" option at the end
+            gridHTML += `
+                <button onclick="toggleProblem(this, true)" class="problem-btn border-[1.5px] border-slate-200 bg-white p-4 rounded-2xl flex flex-col items-center justify-center gap-3 transition-all duration-200 outline-none text-center h-28 group">
+                    <svg class="w-7 h-7 text-slate-400 group-hover:text-blue-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                    <span class="text-[13px] font-bold text-slate-700">Others</span>
+                </button>
+            `;
+            grid.innerHTML = gridHTML;
+
+            // Reset "Others" Text Area
+            const othersContainer = document.getElementById('others-description-container');
+            othersContainer.classList.remove('expand-enter');
+            document.getElementById('others-text').value = '';
+
+            // Reset Submit Button
+            const btn = document.getElementById('serviceSubmitBtn');
+            btn.innerHTML = 'Submit Request';
+            btn.className = 'w-full bg-[#1e40af] text-white font-extrabold py-4 rounded-xl hover:bg-blue-800 transition-all duration-300 flex items-center justify-center text-[15px] shadow-[0_8px_20px_-6px_rgba(30,64,175,0.4)]';
+            btn.disabled = false;
+
+            serviceOverlay.classList.remove('hidden');
+            serviceModal.classList.remove('hidden');
+            
+            setTimeout(() => {
+                serviceOverlay.classList.remove('opacity-0');
+                serviceModal.classList.add('modal-enter');
+            }, 10);
+        }
+
+        function closeServiceModal() {
+            serviceOverlay.classList.add('opacity-0');
+            serviceModal.classList.remove('modal-enter');
+            
+            setTimeout(() => {
+                serviceOverlay.classList.add('hidden');
+                serviceModal.classList.add('hidden');
+            }, 300);
+        }
+
+        function toggleProblem(btn, isOthersBtn) {
+            const isSelected = btn.classList.contains('border-blue-500');
+            
+            // Handle active state styling
+            if (isSelected) {
+                btn.classList.remove('border-blue-500', 'bg-blue-50/50', 'ring-2', 'ring-blue-200');
+                btn.classList.add('border-slate-200', 'bg-white');
+                btn.children[0].classList.remove('text-blue-600');
+                btn.children[0].classList.add('text-slate-400');
+                btn.children[1].classList.remove('text-blue-700');
+                btn.children[1].classList.add('text-slate-700');
+            } else {
+                btn.classList.add('border-blue-500', 'bg-blue-50/50', 'ring-2', 'ring-blue-200');
+                btn.classList.remove('border-slate-200', 'bg-white');
+                btn.children[0].classList.add('text-blue-600');
+                btn.children[0].classList.remove('text-slate-400');
+                btn.children[1].classList.add('text-blue-700');
+                btn.children[1].classList.remove('text-slate-700');
+            }
+
+            // Handle the "Others" Expandable Text Box
+            if (isOthersBtn) {
+                const othersContainer = document.getElementById('others-description-container');
+                if (!isSelected) { // Meaning we are turning it ON
+                    othersContainer.classList.add('expand-enter');
+                } else { // Turning it OFF
+                    othersContainer.classList.remove('expand-enter');
+                    document.getElementById('others-text').value = ''; // clear text if deselected
+                }
+            }
+        }
+
+        function submitServiceRequest() {
+            const btn = document.getElementById('serviceSubmitBtn');
+            btn.disabled = true;
+            
+            // State 1: Processing
+            btn.innerHTML = `<svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> <span class="ml-2">Processing...</span>`;
+            
+            setTimeout(() => {
+                // State 2: Request Accepted
+                btn.className = 'w-full bg-[#10b981] text-white font-extrabold py-4 rounded-xl flex items-center justify-center text-[15px] shadow-[0_8px_20px_-6px_rgba(16,185,129,0.4)] transition-all duration-300';
+                btn.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg> <span class="ml-2">Request Accepted!</span>`;
+                
+                setTimeout(() => {
+                    closeServiceModal();
+                }, 1500);
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
